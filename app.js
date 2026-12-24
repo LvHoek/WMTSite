@@ -23,7 +23,6 @@
       title:'Stappen',
       author:'jaxx',
       created_at:'1999-11-17T19:14:00Z',
-      notice:'Voorbeeldreconstructie: dit gesprek is nieuw geschreven als startvoorbeeld voor WMTsite.',
       posts:[
         {
           author:'jaxx',
@@ -45,17 +44,49 @@
     {
       id:'demo-bands-illusion',
       slug:'algemeen',
-      title:'75 bands verstopt in één plaatje',
+      title:'75 bands',
       author:'nappie',
       created_at:'1999-10-17T18:00:00Z',
-      notice:'Historische reconstructie op basis van jouw herinnering. De gekoppelde Coast-pagina is een moderne vindplaats en werd gepubliceerd op 11 april 2021; dit is niet de oorspronkelijke webpagina uit 1999.',
       posts:[
         {
           author:'nappie',
+          profileLabel:'Lid sinds 1998',
           created_at:'1999-10-17T18:00:00Z',
           body:'Ik kwam een plaatje tegen waar allemaal bandnamen in verstopt zitten. Hoeveel kunnen jullie er vinden?',
-          imageUrl:'https://classic.dryang.org/flash/files/75_Bands_upscale_2300x1344.jpg',
+          imageUrl:'https://www.teafortwo.ru/myimages/picquest/75bands.jpg',
+          imageFallbacks:['https://i207.photobucket.com/albums/bb234/vurdlak8/illusions/75bands.jpg?height=525&mode=max&width=701','https://classic.dryang.org/flash/files/75_Bands_upscale_2300x1344.jpg'],
           imageAlt:'Optische puzzel met 75 verborgen bandnamen'
+        }
+      ]
+    }
+    ,{
+      id:'demo-carnaval-1999',
+      slug:'carnaval',
+      title:'Carnaval 1999',
+      author:'bazz',
+      created_at:'1999-02-14T14:40:00Z',
+      posts:[
+        {
+          author:'bazz',
+          created_at:'1999-02-14T14:40:00Z',
+          body:'Wat een stel bij elkaar! Volgens mij hebben we ons weer prima vermaakt. Wie heeft deze foto eigenlijk gemaakt?',
+          imageUrl:'carnaval-1999.webp',
+          imageAlt:'Groepsfoto tijdens carnaval 1999, met blauwe en gele ballonnen'
+        },
+        {
+          author:'crool',
+          created_at:'1999-02-14T14:52:00Z',
+          body:'Haha, wat een foto. Je moet wel even zoeken voordat je iedereen gevonden hebt!'
+        },
+        {
+          author:'wiske',
+          created_at:'1999-02-14T15:08:00Z',
+          body:'Deze is leuk! Die ballonnen zijn ook niet te missen. Deze foto moeten we bewaren.'
+        },
+        {
+          author:'jaxx',
+          created_at:'1999-02-14T15:21:00Z',
+          body:'Volgend jaar weer zo’n club bij elkaar? Ik zeg doen!'
         }
       ]
     }
@@ -199,7 +230,7 @@
       .sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
     $('topicRows').innerHTML = merged.length ? merged.map(t => {
       const replies = t.demo ? t.posts.length : 0;
-      return `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}" data-demo="${t.demo ? 'yes' : 'no'}">${esc(t.title)}</a>${t.demo ? '<div class="subline">Voorbeeldreconstructie · WMTsite</div>' : ''}</td><td class="count">${t.demo ? Math.max(0,replies-1) : '—'}</td><td class="last-post">${t.demo ? date(t.created_at) : liveDate(t.created_at)}</td></tr>`;
+      return `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}" data-demo="${t.demo ? 'yes' : 'no'}">${esc(t.title)}</a></td><td class="count">${t.demo ? Math.max(0,replies-1) : '—'}</td><td class="last-post">${t.demo ? date(t.created_at) : liveDate(t.created_at)}</td></tr>`;
     }).join('') : '<tr><td colspan="3" class="empty">Nog geen onderwerpen. Begin het gesprek!</td></tr>';
     $('topicRows').querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => a.dataset.demo === 'yes' ? openDemoThread(a.dataset.topic) : openThread(a.dataset.topic)));
     $('newTopic').onclick = () => { if (!requireIdentity()) return; err('topicError',''); $('topicName').value=''; $('topicBody').value=''; show('topicModal'); };
@@ -211,7 +242,7 @@
     currentCategory = { ...category, id:`demo-category-${slug}`, title:category.name, demo:true };
     $('topicSectionTitle').textContent = category.name;
     const topics = demoTopics.filter(t => t.slug === slug).sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
-    $('topicRows').innerHTML = topics.length ? topics.map(t => `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}">${esc(t.title)}</a><div class="subline">Voorbeeldreconstructie · WMTsite</div></td><td class="count">${Math.max(0,t.posts.length-1)}</td><td class="last-post">${date(t.created_at)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Nog geen voorbeeldonderwerpen.</td></tr>';
+    $('topicRows').innerHTML = topics.length ? topics.map(t => `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}">${esc(t.title)}</a></td><td class="count">${Math.max(0,t.posts.length-1)}</td><td class="last-post">${date(t.created_at)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Nog geen voorbeeldonderwerpen.</td></tr>';
     $('topicRows').querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => openDemoThread(a.dataset.topic)));
     $('newTopic').onclick = () => { if (!requireIdentity()) return; err('topicError',''); $('topicName').value=''; $('topicBody').value=''; show('topicModal'); };
     navigate('topicView');
@@ -221,11 +252,13 @@
     if (!topic) return toast('Voorbeeldonderwerp niet gevonden.');
     currentTopic = { id:topic.id, title:topic.title, demo:true };
     $('threadTitle').textContent = topic.title;
-    show('demoThreadNotice'); hide('replyBox');
-    $('demoThreadNotice').textContent = topic.notice || 'Gereconstrueerde voorbeeldinhoud voor WMTsite.';
+    hide('demoThreadNotice');
+    hide('replyBox');
     $('posts').innerHTML = topic.posts.map((p,i) => {
-      const image = p.imageUrl ? `<div class="post-image-wrap"><img class="post-image" src="${esc(p.imageUrl)}" alt="${esc(p.imageAlt || 'Afbeelding bij dit bericht')}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : '';
-      return `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">${topic.id === 'demo-bands-illusion' ? 'Historische reconstructie' : 'Voorbeeldreconstructie'}</span></aside><div class="post-body"><div class="post-meta">Bericht #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}${image}</div></article>`;
+      const fallbackAttrs = p.imageFallbacks?.length ? `data-fallbacks="${esc(JSON.stringify(p.imageFallbacks))}"` : '';
+      const image = p.imageUrl ? `<div class="post-image-wrap"><img class="post-image" src="${esc(p.imageUrl)}" ${fallbackAttrs} alt="${esc(p.imageAlt || 'Afbeelding bij dit bericht')}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="const a=JSON.parse(this.dataset.fallbacks||'[]');if(a.length){this.dataset.fallbacks=JSON.stringify(a.slice(1));this.src=a[0]}else{this.onerror=null;this.alt='De puzzelafbeelding kon niet worden geladen.'}"></div>` : '';
+      const memberLine = p.author === 'nappie' ? 'Lid sinds 1998' : (p.profileLabel || 'Lid');
+      return `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">${memberLine}</span></aside><div class="post-body"><div class="post-meta">Bericht #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}${image}</div></article>`;
     }).join('');
     navigate('threadView');
   }
@@ -298,7 +331,23 @@
     $('replyBody').value=''; await openThread(currentTopic.id); toast('Reactie geplaatst.');
   }
 
-  document.querySelectorAll('.backHome').forEach(b => b.addEventListener('click', () => { navigate('forumView'); if(db) loadCategories(); }));
+  // Eén consistente terug-naar-startfunctie voor knoppen, logo en breadcrumbs.
+  // De WMTsite-startpagina is het forumoverzicht met de forumonderdelen.
+  function goHome(event) {
+    if (event) event.preventDefault();
+    currentCategory = null;
+    currentTopic = null;
+    navigate('forumView');
+    if (db) loadCategories();
+  }
+
+  // Alle links met #home brengen de bezoeker terug naar het forumoverzicht.
+  document.querySelectorAll('a[href="#home"]').forEach(a => {
+    a.addEventListener('click', goHome);
+  });
+  document.querySelectorAll('.backHome').forEach(b => {
+    b.addEventListener('click', goHome);
+  });
   document.querySelectorAll('.backCategory').forEach(b => b.addEventListener('click', () => {
     if (!currentCategory) return;
     currentCategory.demo ? openDemoCategory(currentCategory.slug) : openCategory(currentCategory.id);
@@ -308,6 +357,12 @@
   $('closeTopic').addEventListener('click', () => hide('topicModal')); $('createTopic').addEventListener('click', createTopic);
   $('nickname').addEventListener('keydown', e => { if(e.key==='Enter') createGuest(); });
   $('navHelp').addEventListener('click', e => { e.preventDefault(); navigate('helpView'); });
+
+  // Ook als een bezoeker handmatig #home in de adresbalk gebruikt,
+  // wordt het overzicht getoond in plaats van alleen naar boven te springen.
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#home') goHome();
+  });
 
   if (!configured || !window.supabase?.createClient) {
     showConnectionError('De instellingen in config.js ontbreken of zijn ongeldig. Controleer SUPABASE_URL en dat SUPABASE_ANON_KEY begint met sb_publishable_.');
