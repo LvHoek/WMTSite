@@ -54,9 +54,8 @@
           author:'nappie',
           created_at:'1999-10-17T18:00:00Z',
           body:'Ik kwam een plaatje tegen waar allemaal bandnamen in verstopt zitten. Hoeveel kunnen jullie er vinden?',
-          linkUrl:'https://www.thecoast.net.nz/trending-now/there-are-75-bands-hidden-in-this-optical-illusion-can-you-spot-them-all/',
-          linkLabel:'Bekijk het plaatje met 75 verborgen bandnamen',
-          linkNote:'Huidige online vindplaats: The Coast publiceerde deze pagina op 11 april 2021.'
+          imageUrl:'https://classic.dryang.org/flash/files/75_Bands_upscale_2300x1344.jpg',
+          imageAlt:'Optische puzzel met 75 verborgen bandnamen'
         }
       ]
     }
@@ -225,8 +224,8 @@
     show('demoThreadNotice'); hide('replyBox');
     $('demoThreadNotice').textContent = topic.notice || 'Gereconstrueerde voorbeeldinhoud voor WMTsite.';
     $('posts').innerHTML = topic.posts.map((p,i) => {
-      const link = p.linkUrl ? `<p class="post-link"><a href="${esc(p.linkUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel || p.linkUrl)}</a></p><div class="small-note">${esc(p.linkNote || '')}</div>` : '';
-      return `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">${topic.id === 'demo-bands-illusion' ? 'Historische reconstructie' : 'Voorbeeldreconstructie'}</span></aside><div class="post-body"><div class="post-meta">Bericht #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}${link}</div></article>`;
+      const image = p.imageUrl ? `<div class="post-image-wrap"><img class="post-image" src="${esc(p.imageUrl)}" alt="${esc(p.imageAlt || 'Afbeelding bij dit bericht')}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : '';
+      return `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">${topic.id === 'demo-bands-illusion' ? 'Historische reconstructie' : 'Voorbeeldreconstructie'}</span></aside><div class="post-body"><div class="post-meta">Bericht #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}${image}</div></article>`;
     }).join('');
     navigate('threadView');
   }

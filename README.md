@@ -51,3 +51,8 @@ Voor een nieuwe startdatum moet later alleen `REAL_START_DAY` en `VIRTUAL_START_
 - In **Algemeen** staat nu een reconstructie van een post van `nappie` uit oktober 1999 over een afbeelding met verborgen bandnamen.
 - De gekozen voorbeeld-datum is 17 oktober 1999; pas deze aan als de exacte dag later bekend wordt.
 - Let op: de opgegeven Coast-link is een huidige vindplaats. De artikelpagina vermeldt publicatie op 11 april 2021, dus de URL zelf kan niet de link zijn geweest die in 1999 gedeeld werd. De thread maakt dat onderscheid zichtbaar.
+
+
+## Afbeelding in het topic van nappie
+
+Het onderwerp in Algemeen toont nu de 75-bands-puzzel als afbeelding in het bericht zelf. Er staat geen link naar het Coast-artikel meer. De afbeelding wordt vanaf een externe afbeeldingshost geladen; als die host de afbeelding verwijdert of hotlinking blokkeert, kan het plaatje later verdwijnen.

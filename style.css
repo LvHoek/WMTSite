@@ -80,3 +80,7 @@ footer .small-note { font-weight:normal; margin-top:4px; }
 #demoThreadNotice { border:1px solid #d5dee6; margin:9px 0; }
 .post-link { margin: 12px 0 5px; }
 .post-link a { font-weight: bold; }
+
+/* Ingebedde puzzelafbeelding in het historische Nappie-topic */
+.post-image-wrap { margin-top:12px; max-width:100%; overflow:auto; }
+.post-image { display:block; width:100%; max-width:900px; height:auto; border:1px solid #9aabc0; background:#fff; }
