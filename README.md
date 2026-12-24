@@ -1,6 +1,10 @@
-# WMTsite – labelcorrectie
+# WMTsite – labelcorrectie + Carnaval 1999
 
-Deze update verwijdert alle zichtbare meldingen/labels met de tekst reconstructie uit de forumweergave. In het topic **75 bands** staat links onder `nappie` expliciet **Lid sinds 1998**. De voorbeeldtopicstructuur en de bestaande Supabase-configuratie blijven behouden.
+Deze update combineert de labelcorrectie met het historische voorbeeldtopic **Carnaval 1999** en de bijbehorende afbeelding.
 
-## Uploaden
-Upload `app.js` en `index.html` naar de hoofdmap van `LvHoek/WMTSite` op de branch `main` en vervang de bestaande bestanden. Laat `config.js`, `supabase.sql` en `style.css` ongemoeid. De gewijzigde querystring in `index.html` zorgt ervoor dat de browser de nieuwe JavaScript-versie ophaalt.
+Inhoud:
+- `index.html` – bijgewerkte pagina met cache-busting naar de nieuwe app.js
+- `app.js` – bevat de topics Stappen, 75 bands en Carnaval 1999; verwijdert zichtbare reconstructielabels en zet bij nappie de profielregel op Lid sinds 1998
+- `carnaval-1999.webp` – de door de gebruiker aangeleverde carnavalsfoto
+
+Upload deze drie bestanden naar de hoofdmap van `LvHoek/WMTSite` op branch `main`, vervang bestaande `index.html` en `app.js` en voeg `carnaval-1999.webp` toe. Laat `config.js`, `supabase.sql` en `style.css` ongemoeid.
