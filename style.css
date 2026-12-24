@@ -1,4 +1,4 @@
-/* WMTforum - geïnspireerd op phpBB 2 / subSilver (begin jaren 2000). */
+/* WMTsite - geïnspireerd op phpBB 2 / subSilver (begin jaren 2000). */
 :root { --navy:#3b5b78; --navy-dark:#263f56; --line:#9aabc0; --line-light:#c8d3df; --head:#d9e3ed; --row:#eef2f6; --row-alt:#e4ebf2; --link:#006699; --text:#283747; }
 * { box-sizing:border-box; }
 body { margin:0; background:#e5e5e5; color:var(--text); font:13px Verdana, Arial, Helvetica, sans-serif; }
@@ -12,6 +12,7 @@ a:hover { color:#d06000; text-decoration:underline; }
 .top-links a { color:#fff; }
 .nav-bar { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:8px 14px; background:#d5dfeb; border-top:1px solid #748ca4; border-bottom:1px solid #aebdcb; font-size:11px; }
 .nav-user { text-align:right; }
+.site-clock { color:#435d76; font-size:11px; font-weight:bold; text-align:center; white-space:nowrap; }
 main { padding:18px 16px 25px; }
 .panel { background:#edf2f7; border:1px solid var(--line); padding:14px; margin-bottom:18px; }
 .welcome { border-top:3px solid #6c849b; }
@@ -62,6 +63,7 @@ footer .small-note { font-weight:normal; margin-top:4px; }
   .top-links { display:none; }
   .nav-bar { align-items:flex-start; flex-direction:column; }
   .nav-user { text-align:left; }
+  .site-clock { text-align:left; white-space:normal; }
   main { padding:12px 8px 20px; }
   .forum-table .last-post { width:125px; }
   .forum-table .count { width:55px; }

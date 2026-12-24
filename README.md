@@ -1,35 +1,47 @@
-# WMTsite — versie 2
+# WMTsite — één voorbeeldtopic
 
-Een klassieke blauw-grijze phpBB 2 / subSilver-geïnspireerde communitysite, met GitHub Pages als hosting en Supabase voor accounts en live onderwerpen/berichten.
+WMTsite is een blauw-grijze communitysite in de stijl van phpBB 2 / subSilver. GitHub Pages verzorgt de website; Supabase verzorgt tijdelijke accounts en nieuwe onderwerpen en reacties.
 
-## Wat is nieuw in v2?
+## Wat is in deze versie aangepast?
 
-- De merknaam en paginatitel zijn overal **WMTsite**.
-- De bekende nicknames `tristov`, `bazz`, `Nappie`, `Jaxx`, `Markieke`, `crool` en `wiske` staan als herkenningslijst op de startpagina. Dit zijn geen automatisch aangemaakte of geclaimde accounts.
-- Zes voorbeeldonderwerpen met nieuwe voorbeeldtekst zorgen dat de site niet leeg oogt. Ze zijn duidelijk gemarkeerd als voorbeeldinhoud en zijn niet afkomstig uit een teruggevonden historisch archief.
-- Verbeterde foutmeldingen rond Supabase, waaronder een gerichtere melding voor `Failed to fetch`.
-- Demo-onderwerpen zijn alleen-lezen. Nieuwe onderwerpen en reacties worden echt in Supabase opgeslagen zodra de verbinding goed werkt.
+- De bestaande WMTsite als geheel blijft intact: homepage, vormgeving, navigatie, aanmelden en Supabase-functies.
+- Er staat precies één fictief voorbeeldtopic: **Stappen**, onder **Uitgaan**.
+- Het voorbeeldtopic bevat drie nieuw geschreven reconstructieberichten van `jaxx`, `nappie` en `markieke`.
+- Alle drie de berichtdatums vallen in 2000.
+- De bekende nicknames op de homepage zijn overal in kleine letters geschreven: `tristov`, `bazz`, `nappie`, `jaxx`, `markieke`, `crool` en `wiske`.
+- De carnavalsnaam wordt in de frontend en in het meegeleverde nieuwe-database-script geschreven als **LLLB**. De bestaande database hoeft hiervoor niet opnieuw te worden opgebouwd.
+- De voorbeeldthread is alleen-lezen. Nieuwe onderwerpen en reacties van ingelogde tijdelijke leden worden nog steeds echt opgeslagen in Supabase.
 
-## Belangrijk: config.js op GitHub
+## Historische nauwkeurigheid
 
-Het meegeleverde `config.js` is ingevuld met de Project URL en de publieke Publishable key die al in je huidige GitHub-repository staan. Beide waarden mogen in browsercode staan:
+De drie berichten in **Stappen** zijn fictieve voorbeeldteksten die zijn geschreven om de oude forumstijl te demonstreren. Ze zijn geen teruggevonden of letterlijk geciteerde historische berichten. De datums in 2000 zijn reconstructiedata.
 
-Controleer bij twijfel de waarden via Supabase → Project Settings → API Keys. Gebruik nooit een `sb_secret_`-key of databasewachtwoord in GitHub.
+## Configuratie en veiligheid
 
-## Diagnose bij `Failed to fetch`
-
-1. Controleer of `config.js` in de GitHub-repository dezelfde project-URL en volledige publishable key bevat als Supabase.
-2. Open `https://<projectref>.supabase.co` niet als website; controleer dat de waarde in `SUPABASE_URL` exact de Project URL uit Supabase is, zonder extra spaties.
-3. Controleer in Supabase dat het project Healthy is, de Data API aan staat en Anonymous Sign-ins ingeschakeld zijn.
-4. Open in Supabase **Authentication → URL Configuration** en voeg `https://lvhoek.github.io/WMTSite/` toe aan de toegestane redirect URLs als die lijst wordt gebruikt.
-5. Als het nog niet werkt, open de WMTsite-pagina en druk op F12 → Console en Network. Kijk naar het mislukte verzoek naar `supabase.co` en deel alleen de foutmelding/endpoint; deel geen geheime sleutel.
-
-Een `Failed to fetch` is een netwerkfout en kan niet betrouwbaar alleen uit de tekst worden herleid. De browserconsole geeft aan welk verzoek faalt.
+`config.js` is meegenomen zoals aangeleverd. De browserconfiguratie hoort alleen de publieke Supabase Project URL en Publishable key te bevatten. Gebruik nooit een `sb_secret_`-key of databasewachtwoord in GitHub.
 
 ## Database
 
-De bestaande database blijft dezelfde. Voer het oorspronkelijke `supabase.sql` niet opnieuw uit als de tabellen al bestaan. Dit pakket verandert de lokale voorbeeldinhoud en frontend; er is geen database-reset nodig.
+De bestaande database blijft behouden. Voer `supabase.sql` niet opnieuw uit als de tabellen al bestaan. Deze update vereist geen database-reset of nieuwe tabellen.
 
-## Publiceren
+## Publiceren op GitHub Pages
 
-Upload de bestanden uit deze map (niet de ZIP zelf) naar de root van de repository `LvHoek/WMTSite`, branch `main`. GitHub Pages moet ingesteld blijven op **Deploy from a branch → main → /(root)**.
+1. Pak `WMTsite-complete.zip` uit.
+2. Upload **alle bestanden uit deze map** naar de hoofdmap van repository `LvHoek/WMTSite`, branch `main`.
+3. Vervang de bestaande `index.html`, `app.js`, `style.css`, `config.js`, `supabase.sql` en `README.md`.
+4. Commit de wijzigingen. GitHub Pages blijft ingesteld op `main` en `/(root)`.
+5. Open `https://lvhoek.github.io/WMTSite/` en vernieuw de pagina volledig.
+
+De bestaande Supabase-configuratie en databasegegevens worden in deze update niet opnieuw ingesteld.
+
+
+## Tijdmachine: de WMT-kalender
+
+- De zichtbare WMTsite-kalender start op **vrijdag 24 december 1999**.
+- De datum schuift één dag vooruit bij iedere nieuwe kalenderdag in de tijdzone Europe/Amsterdam. Morgen (25 december 2026 in de echte kalender) toont de site dus 25 december 1999.
+- De klok gebruikt voor alle bezoekers dezelfde tijdzone, zodat iedereen dezelfde WMTsite-datum ziet.
+- Datums van nieuwe berichten uit Supabase worden in de interface omgerekend naar de WMTsite-kalender. De database bewaart de echte timestamps; sortering en opslag blijven intact.
+- De vaste voorbeeldberichten van **Stappen** behouden hun opgegeven reconstructiedatums uit 2000.
+- Je hoeft hiervoor geen SQL uit te voeren en geen Supabase-instellingen te wijzigen.
+
+Voor een nieuwe startdatum moet later alleen `REAL_START_DAY` en `VIRTUAL_START_DAY` bovenaan `app.js` worden aangepast.

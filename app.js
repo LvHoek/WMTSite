@@ -7,41 +7,84 @@
     /^(sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+)$/.test(supabaseKey);
   let db = null, currentUser = null, currentProfile = null, currentCategory = null, currentTopic = null;
 
-  const demoMembers = ['tristov', 'bazz', 'Nappie', 'Jaxx', 'Markieke', 'crool', 'wiske'];
+  const demoMembers = ['tristov', 'bazz', 'nappie', 'jaxx', 'markieke', 'crool', 'wiske'];
   const demoCategories = [
     {name:'Algemeen',slug:'algemeen',description:'Algemene gesprekken'},
     {name:'Onzin & slap geouwehoer',slug:'onzin',description:'Voor alles en niets'},
     {name:'Muziek',slug:'muziek',description:'Muziek en bands'},
     {name:'Uitgaan',slug:'uitgaan',description:'Feestjes en afspraken'},
     {name:"Foto's",slug:'fotos',description:"Foto's en herinneringen"},
-    {name:'Carnaval',slug:'carnaval',description:'Carnaval en LLB'}
+    {name:'Carnaval',slug:'carnaval',description:'Carnaval en LLLB'}
   ];
   const demoTopics = [
-    { id:'demo-welkom', slug:'algemeen', title:'Welkom terug op WMTsite', author:'WMTsite', created_at:'2026-12-20T18:00:00Z', posts:[
-      {author:'WMTsite', created_at:'2026-12-20T18:00:00Z', body:'Welkom op de nieuwe WMTsite! Dit is voorbeeldinhoud zodat de startpagina niet leeg is. De echte gesprekken kunnen hier opnieuw beginnen.'},
-      {author:'Gast', created_at:'2026-12-20T18:12:00Z', body:'Leuk om te zien dat de oude ontmoetingsplek een nieuw leven krijgt. Kies een nickname en praat mee!'}
-    ]},
-    { id:'demo-onzin', slug:'onzin', title:'De ouderwetse vaste prik: waar hebben we het vandaag over?', author:'WMTsite', created_at:'2026-12-19T20:30:00Z', posts:[
-      {author:'WMTsite', created_at:'2026-12-19T20:30:00Z', body:'Een plek voor alles wat nergens anders past. Begin gerust met een flauwe grap, een vraag of een verhaal van deze week.'},
-      {author:'Gast', created_at:'2026-12-19T21:05:00Z', body:'En natuurlijk mag een beetje onzin niet ontbreken. Houd het gezellig en respectvol.'}
-    ]},
-    { id:'demo-muziek', slug:'muziek', title:'Muziek die meteen herinneringen oproept', author:'WMTsite', created_at:'2026-12-18T19:15:00Z', posts:[
-      {author:'WMTsite', created_at:'2026-12-18T19:15:00Z', body:'Welke nummers horen voor jou bij die tijd? Deel artiesten, albums en nummers die je nog steeds graag draait.'},
-      {author:'Gast', created_at:'2026-12-18T19:40:00Z', body:'En natuurlijk is er hier ruimte voor Whistling Moon Travellers en andere muzikale projecten.'}
-    ]},
-    { id:'demo-uitgaan', slug:'uitgaan', title:'Afspreken: wat speelt er binnenkort?', author:'WMTsite', created_at:'2026-12-17T17:00:00Z', posts:[
-      {author:'WMTsite', created_at:'2026-12-17T17:00:00Z', body:'Gebruik dit onderdeel om plannen te delen, een activiteit voor te stellen of gewoon te vragen wie er zin heeft om bij te praten.'}
-    ]},
-    { id:'demo-fotos', slug:'fotos', title:'Foto’s, kiekjes en nieuwe herinneringen', author:'WMTsite', created_at:'2026-12-16T16:00:00Z', posts:[
-      {author:'WMTsite', created_at:'2026-12-16T16:00:00Z', body:'Een verzamelplek voor foto’s en herinneringen. Denk eraan toestemming te vragen voordat je herkenbare foto’s van anderen deelt.'}
-    ]},
-    { id:'demo-carnaval', slug:'carnaval', title:'Carnaval en LLB', author:'WMTsite', created_at:'2026-12-15T12:00:00Z', posts:[
-      {author:'WMTsite', created_at:'2026-12-15T12:00:00Z', body:'Een plek voor carnavalsverhalen, plannen en herinneringen aan LLB. De tekst hier is nieuw geschreven als startvoorbeeld, niet afkomstig uit het oude forum.'}
-    ]}
+    {
+      id:'demo-stappen',
+      slug:'uitgaan',
+      title:'Stappen',
+      author:'jaxx',
+      created_at:'2000-11-17T19:14:00Z',
+      posts:[
+        {
+          author:'jaxx',
+          created_at:'2000-11-17T19:14:00Z',
+          body:'Wie heeft er zin om binnenkort weer eens te gaan stappen? Lijkt me gezellig om met een groep op pad te gaan. Wie is erbij?'
+        },
+        {
+          author:'nappie',
+          created_at:'2000-11-17T19:32:00Z',
+          body:'Ik heb wel zin! We moeten alleen nog even afspreken waar en wanneer.'
+        },
+        {
+          author:'markieke',
+          created_at:'2000-11-18T10:06:00Z',
+          body:'Gezellig, ik ben ook wel in. Laat maar weten wat de plannen worden.'
+        }
+      ]
+    }
   ];
 
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const date = (value) => new Date(value).toLocaleString('nl-NL', {dateStyle:'short', timeStyle:'short'});
+  // WMTsite draait op een gesimuleerde kalender. Op 24-12-2026 (Amsterdam)
+  // begint de site op 24-12-1999; elke volgende Amsterdamse kalenderdag
+  // schuift de WMT-kalender precies één dag vooruit.
+  const TIME_ZONE = 'Europe/Amsterdam';
+  const REAL_START_DAY = Date.UTC(2026, 11, 24);
+  const VIRTUAL_START_DAY = Date.UTC(1999, 11, 24);
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  function zonedParts(value) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: TIME_ZONE, year:'numeric', month:'2-digit', day:'2-digit',
+      hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+    }).formatToParts(value instanceof Date ? value : new Date(value));
+    return Object.fromEntries(parts.filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)]));
+  }
+
+  function virtualDateFor(value) {
+    const part = zonedParts(value);
+    const actualDay = Date.UTC(part.year, part.month - 1, part.day);
+    const dayOffset = Math.floor((actualDay - REAL_START_DAY) / DAY_MS);
+    return new Date(VIRTUAL_START_DAY + dayOffset * DAY_MS +
+      ((part.hour * 60 + part.minute) * 60 + part.second) * 1000);
+  }
+
+  const date = (value) => new Date(value).toLocaleString('nl-NL', {
+    timeZone: TIME_ZONE, dateStyle:'short', timeStyle:'short'
+  });
+  const liveDate = (value) => virtualDateFor(value).toLocaleString('nl-NL', {
+    timeZone:'UTC', dateStyle:'short', timeStyle:'short'
+  });
+
+  function updateSiteClock() {
+    const now = virtualDateFor(new Date());
+    const label = new Intl.DateTimeFormat('nl-NL', {
+      timeZone:'UTC', weekday:'long', day:'numeric', month:'long', year:'numeric'
+    }).format(now);
+    const clock = $('siteClock');
+    if (clock) clock.textContent = `Vandaag is het ${label}`;
+  }
+  updateSiteClock();
+  setInterval(updateSiteClock, 30_000);
   const show = (id) => $(id).classList.remove('hidden');
   const hide = (id) => $(id).classList.add('hidden');
   const toast = (message) => { $('toast').textContent = message; show('toast'); setTimeout(() => hide('toast'), 4200); };
@@ -121,8 +164,8 @@
       const lastLive = cp[0]; const latestLiveTopic = lastLive && ct.find(t => t.id === lastLive.topic_id);
       const newestDemo = demo.sort((a,b) => new Date(b.created_at)-new Date(a.created_at))[0];
       const useDemoAsLast = newestDemo && (!lastLive || new Date(newestDemo.created_at) > new Date(lastLive.created_at));
-      const lastText = useDemoAsLast ? `${newestDemo.title}<div class="subline">Voorbeeld · ${date(newestDemo.created_at)}</div>` : lastLive ? `${esc(latestLiveTopic?.title || 'Onderwerp')}<div class="subline">${date(lastLive.created_at)}</div>` : '<span class="small-note">Nog geen berichten</span>';
-      return `<tr><td class="forum-icon">▤</td><td><a class="category-name" href="#category-${c.id}" data-category="${c.id}">${esc(c.name)}</a><div class="category-desc">${esc(c.description || '')}</div></td><td class="count">${allTopicCount}</td><td class="count">${allPostCount}</td><td class="last-post">${lastText}</td></tr>`;
+      const lastText = useDemoAsLast ? `${newestDemo.title}<div class="subline">Voorbeeld · ${date(newestDemo.created_at)}</div>` : lastLive ? `${esc(latestLiveTopic?.title || 'Onderwerp')}<div class="subline">${liveDate(lastLive.created_at)}</div>` : '<span class="small-note">Nog geen berichten</span>';
+      return `<tr><td class="forum-icon">▤</td><td><a class="category-name" href="#category-${c.id}" data-category="${c.id}">${esc(c.name)}</a><div class="category-desc">${esc(c.slug === 'carnaval' ? 'Carnaval en LLLB' : (c.description || ''))}</div></td><td class="count">${allTopicCount}</td><td class="count">${allPostCount}</td><td class="last-post">${lastText}</td></tr>`;
     }).join('') : '<tr><td colspan="5" class="empty">Er zijn nog geen forumonderdelen. Controleer of supabase.sql is uitgevoerd.</td></tr>';
     body.querySelectorAll('[data-category]').forEach(a => a.addEventListener('click', () => openCategory(a.dataset.category)));
   }
@@ -138,7 +181,7 @@
       .sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
     $('topicRows').innerHTML = merged.length ? merged.map(t => {
       const replies = t.demo ? t.posts.length : 0;
-      return `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}" data-demo="${t.demo ? 'yes' : 'no'}">${esc(t.title)}</a>${t.demo ? '<div class="subline">Voorbeeldonderwerp · WMTsite</div>' : ''}</td><td class="count">${t.demo ? Math.max(0,replies-1) : '—'}</td><td class="last-post">${date(t.created_at)}</td></tr>`;
+      return `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}" data-demo="${t.demo ? 'yes' : 'no'}">${esc(t.title)}</a>${t.demo ? '<div class="subline">Voorbeeldreconstructie · WMTsite</div>' : ''}</td><td class="count">${t.demo ? Math.max(0,replies-1) : '—'}</td><td class="last-post">${t.demo ? date(t.created_at) : liveDate(t.created_at)}</td></tr>`;
     }).join('') : '<tr><td colspan="3" class="empty">Nog geen onderwerpen. Begin het gesprek!</td></tr>';
     $('topicRows').querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => a.dataset.demo === 'yes' ? openDemoThread(a.dataset.topic) : openThread(a.dataset.topic)));
     $('newTopic').onclick = () => { if (!requireIdentity()) return; err('topicError',''); $('topicName').value=''; $('topicBody').value=''; show('topicModal'); };
@@ -150,7 +193,7 @@
     currentCategory = { ...category, id:`demo-category-${slug}`, title:category.name, demo:true };
     $('topicSectionTitle').textContent = category.name;
     const topics = demoTopics.filter(t => t.slug === slug).sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
-    $('topicRows').innerHTML = topics.length ? topics.map(t => `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}">${esc(t.title)}</a><div class="subline">Voorbeeldonderwerp · WMTsite</div></td><td class="count">${Math.max(0,t.posts.length-1)}</td><td class="last-post">${date(t.created_at)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Nog geen voorbeeldonderwerpen.</td></tr>';
+    $('topicRows').innerHTML = topics.length ? topics.map(t => `<tr><td><a class="category-name" href="#topic-${t.id}" data-topic="${t.id}">${esc(t.title)}</a><div class="subline">Voorbeeldreconstructie · WMTsite</div></td><td class="count">${Math.max(0,t.posts.length-1)}</td><td class="last-post">${date(t.created_at)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Nog geen voorbeeldonderwerpen.</td></tr>';
     $('topicRows').querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => openDemoThread(a.dataset.topic)));
     $('newTopic').onclick = () => { if (!requireIdentity()) return; err('topicError',''); $('topicName').value=''; $('topicBody').value=''; show('topicModal'); };
     navigate('topicView');
@@ -161,7 +204,7 @@
     currentTopic = { id:topic.id, title:topic.title, demo:true };
     $('threadTitle').textContent = topic.title;
     show('demoThreadNotice'); hide('replyBox');
-    $('posts').innerHTML = topic.posts.map((p,i) => `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">Voorbeeldaccount</span></aside><div class="post-body"><div class="post-meta">Voorbeeldbericht #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}</div></article>`).join('');
+    $('posts').innerHTML = topic.posts.map((p,i) => `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">Fictieve reconstructie</span></aside><div class="post-body"><div class="post-meta">Reconstructie #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}</div></article>`).join('');
     navigate('threadView');
   }
   async function openThread(id) {
@@ -175,7 +218,7 @@
     const { data: profiles, error: profileError } = authors.length ? await db.from('profiles').select('user_id,nickname').in('user_id', authors) : {data:[],error:null};
     if (profileError) return toast(`Gebruikers konden niet worden geladen: ${profileError.message}`);
     const names = Object.fromEntries((profiles || []).map(p => [p.user_id,p.nickname]));
-    $('posts').innerHTML = (posts || []).map((p,i) => `<article class="post"><aside class="post-author"><strong>${esc(names[p.author_id] || 'Voormalig lid')}</strong><span class="small-note">WMTsite-lid</span></aside><div class="post-body"><div class="post-meta">Bericht #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}</div></article>`).join('') || '<div class="empty">Nog geen berichten.</div>';
+    $('posts').innerHTML = (posts || []).map((p,i) => `<article class="post"><aside class="post-author"><strong>${esc(names[p.author_id] || 'Voormalig lid')}</strong><span class="small-note">WMTsite-lid</span></aside><div class="post-body"><div class="post-meta">Bericht #${i+1} · ${liveDate(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}</div></article>`).join('') || '<div class="empty">Nog geen berichten.</div>';
     $('sendReply').onclick = sendReply;
     navigate('threadView');
   }

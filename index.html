@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3b5b78">
-  <meta name="description" content="WMTsite — de online ontmoetingsplek in klassieke phpBB-stijl.">
   <title>WMTsite</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=19991224">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=19991224"></script>
 </head>
 <body>
   <div id="page">
@@ -20,6 +19,7 @@
 
     <nav class="nav-bar">
       <div><a href="#home">WMTsite</a><span id="crumb"> &raquo; Welkom</span></div>
+      <div id="siteClock" class="site-clock" aria-live="polite">Vrijdag 24 december 1999</div>
       <div class="nav-user" id="navUser">Je bent niet aangemeld. <button id="joinTop" class="small-button">Doe mee</button></div>
     </nav>
 
@@ -33,9 +33,8 @@
 
       <section class="panel members-panel">
         <h2>Bekende nicknames</h2>
-        <p class="small-note">Namen uit de oude WMT-groep. Dit zijn herkenningsnamen, geen automatisch aangemaakte of geclaimde accounts.</p>
         <div id="memberList" class="member-list">
-          <span>tristov</span><span>bazz</span><span>Nappie</span><span>Jaxx</span><span>Markieke</span><span>crool</span><span>wiske</span>
+          <span>tristov</span><span>bazz</span><span>nappie</span><span>jaxx</span><span>markieke</span><span>crool</span><span>wiske</span>
         </div>
       </section>
 
@@ -46,7 +45,6 @@
 
       <section id="forumView">
         <div class="section-title">WMTsite-overzicht</div>
-        <div class="demo-note">De voorbeeldonderwerpen hieronder zijn nieuw geschreven om WMTsite bij de start wat inhoud te geven. Het zijn geen teruggevonden historische berichten.</div>
         <div class="forum-table-wrap">
           <table class="forum-table">
             <thead><tr><th colspan="2">Onderdeel</th><th class="count">Topics</th><th class="count">Berichten</th><th class="last-post">Laatste bericht</th></tr></thead>
@@ -66,7 +64,7 @@
       <section id="threadView" class="hidden">
         <div class="section-title" id="threadTitle">Onderwerp</div>
         <div class="toolbar"><button class="small-button backCategory">Terug naar onderwerpen</button><button class="small-button backHome">WMTsite-overzicht</button></div>
-        <div id="demoThreadNotice" class="demo-note hidden">Dit is voorbeeldinhoud voor de nieuwe WMTsite, geen historisch teruggevonden gesprek.</div>
+        <div id="demoThreadNotice" class="demo-note hidden">Fictieve voorbeeldreconstructie: deze tekst is nieuw geschreven en niet teruggevonden in het oude forum.</div>
         <div id="posts"></div>
         <div id="replyBox" class="panel reply-box">
           <h3>Plaats een reactie</h3>
@@ -86,7 +84,6 @@
 
     <footer>
       <div>WMTsite</div>
-      <div class="small-note">Een nieuwe start, met de uitstraling van het oude forum.</div>
     </footer>
   </div>
 
@@ -96,7 +93,7 @@
       <h2 id="joinTitle">Kies je nickname</h2>
       <p>Geen e-mailadres of wachtwoord nodig. Je tijdelijke account werkt op deze browser.</p>
       <label for="nickname">Nickname</label>
-      <input id="nickname" maxlength="24" autocomplete="nickname" placeholder="Bijvoorbeeld Nappie">
+      <input id="nickname" maxlength="24" autocomplete="nickname" placeholder="Bijvoorbeeld nappie">
       <p class="small-note">3–24 tekens. Letters, cijfers, spaties, underscores en streepjes.</p>
       <button id="createGuest" class="button">Aanmelden en meedoen</button>
       <div id="joinError" class="error" role="alert"></div>
