@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3b5b78">
-  <title>WMTforum</title>
+  <meta name="description" content="WMTsite — de online ontmoetingsplek in klassieke phpBB-stijl.">
+  <title>WMTsite</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -13,41 +14,50 @@
 <body>
   <div id="page">
     <header class="top">
-      <div class="brand"><a href="#home" aria-label="WMTforum startpagina">WMTforum</a></div>
-      <div class="top-links"><a href="#home">Forumindex</a> &nbsp;·&nbsp; <a href="#help" id="navHelp">Help</a></div>
+      <div class="brand"><a href="#home" aria-label="WMTsite startpagina">WMTsite</a></div>
+      <div class="top-links"><a href="#home">WMTsite-overzicht</a> &nbsp;·&nbsp; <a href="#help" id="navHelp">Help</a></div>
     </header>
 
     <nav class="nav-bar">
-      <div><a href="#home">Forumindex</a><span id="crumb"> &raquo; Welkom</span></div>
+      <div><a href="#home">WMTsite</a><span id="crumb"> &raquo; Welkom</span></div>
       <div class="nav-user" id="navUser">Je bent niet aangemeld. <button id="joinTop" class="small-button">Doe mee</button></div>
     </nav>
 
     <main>
       <section id="welcome" class="panel welcome">
-        <h1>Welkom op WMTforum</h1>
-        <p>Het forum is terug. Kies een nickname en praat mee.</p>
-        <p class="small-note">Lezen kan zonder account. Meedoen kan direct, zonder e-mailadres of wachtwoord.</p>
-        <button id="joinMain" class="button">Registreer tijdelijk en post mee</button>
+        <h1>Welkom op WMTsite</h1>
+        <p>Een nieuwe plek voor oude bekenden en nieuwe gezichten.</p>
+        <p class="small-note">Lezen kan zonder account. Meedoen kan direct met een tijdelijke nickname; je hebt geen e-mailadres of wachtwoord nodig.</p>
+        <button id="joinMain" class="button">Kies een nickname en doe mee</button>
+      </section>
+
+      <section class="panel members-panel">
+        <h2>Bekende nicknames</h2>
+        <p class="small-note">Namen uit de oude WMT-groep. Dit zijn herkenningsnamen, geen automatisch aangemaakte of geclaimde accounts.</p>
+        <div id="memberList" class="member-list">
+          <span>tristov</span><span>bazz</span><span>Nappie</span><span>Jaxx</span><span>Markieke</span><span>crool</span><span>wiske</span>
+        </div>
       </section>
 
       <section id="setupWarning" class="notice warning hidden">
-        <strong>De forumdatabase is nog niet gekoppeld.</strong>
-        <p>Vul eerst je Supabase-projectgegevens in <code>config.js</code> in en voer <code>supabase.sql</code> uit. Zie README.md.</p>
+        <strong>De verbinding met de forumdatabase lukt nog niet.</strong>
+        <p id="setupMessage">Controleer de project-URL en publishable key in config.js.</p>
       </section>
 
       <section id="forumView">
-        <div class="section-title">Forum</div>
+        <div class="section-title">WMTsite-overzicht</div>
+        <div class="demo-note">De voorbeeldonderwerpen hieronder zijn nieuw geschreven om WMTsite bij de start wat inhoud te geven. Het zijn geen teruggevonden historische berichten.</div>
         <div class="forum-table-wrap">
           <table class="forum-table">
-            <thead><tr><th colspan="2">Forumonderwerp</th><th class="count">Topics</th><th class="count">Berichten</th><th class="last-post">Laatste bericht</th></tr></thead>
-            <tbody id="categoryRows"><tr><td colspan="5" class="loading">Forum wordt geladen…</td></tr></tbody>
+            <thead><tr><th colspan="2">Onderdeel</th><th class="count">Topics</th><th class="count">Berichten</th><th class="last-post">Laatste bericht</th></tr></thead>
+            <tbody id="categoryRows"><tr><td colspan="5" class="loading">WMTsite wordt geladen…</td></tr></tbody>
           </table>
         </div>
       </section>
 
       <section id="topicView" class="hidden">
         <div class="section-title" id="topicSectionTitle">Onderwerpen</div>
-        <div class="toolbar"><button id="newTopic" class="button">Nieuw onderwerp</button><button class="small-button backHome">Terug naar forumindex</button></div>
+        <div class="toolbar"><button id="newTopic" class="button">Nieuw onderwerp</button><button class="small-button backHome">Terug naar WMTsite</button></div>
         <div class="forum-table-wrap">
           <table class="forum-table"><thead><tr><th>Onderwerp</th><th class="count">Reacties</th><th class="last-post">Gestart</th></tr></thead><tbody id="topicRows"></tbody></table>
         </div>
@@ -55,7 +65,8 @@
 
       <section id="threadView" class="hidden">
         <div class="section-title" id="threadTitle">Onderwerp</div>
-        <div class="toolbar"><button class="small-button backCategory">Terug naar onderwerpen</button><button class="small-button backHome">Forumindex</button></div>
+        <div class="toolbar"><button class="small-button backCategory">Terug naar onderwerpen</button><button class="small-button backHome">WMTsite-overzicht</button></div>
+        <div id="demoThreadNotice" class="demo-note hidden">Dit is voorbeeldinhoud voor de nieuwe WMTsite, geen historisch teruggevonden gesprek.</div>
         <div id="posts"></div>
         <div id="replyBox" class="panel reply-box">
           <h3>Plaats een reactie</h3>
@@ -67,15 +78,15 @@
 
       <section id="helpView" class="panel hidden">
         <h2>Help</h2>
-        <p>Iedereen kan openbare onderwerpen lezen. Om te posten kies je een nickname. Je krijgt dan een tijdelijk account zonder e-mailadres of wachtwoord.</p>
-        <p>Een tijdelijk account kan 30 dagen posten. Het blijft gekoppeld aan deze browser; na wissen van browsergegevens of wisselen van apparaat kun je niet opnieuw inloggen op hetzelfde tijdelijke account.</p>
-        <button class="small-button backHome">Terug naar forumindex</button>
+        <p>Iedereen kan de openbare inhoud lezen. Om zelf te posten kies je een nickname. Je krijgt dan een tijdelijk account zonder e-mailadres of wachtwoord.</p>
+        <p>Een tijdelijk account blijft gekoppeld aan deze browser. Als je browsergegevens wist of van apparaat wisselt, kun je niet opnieuw bij hetzelfde anonieme account.</p>
+        <button class="small-button backHome">Terug naar WMTsite</button>
       </section>
     </main>
 
     <footer>
-      <div>WMTforum</div>
-      <div class="small-note">Een nieuwe start in de stijl van het oude forum.</div>
+      <div>WMTsite</div>
+      <div class="small-note">Een nieuwe start, met de uitstraling van het oude forum.</div>
     </footer>
   </div>
 
