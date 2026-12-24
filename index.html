@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b5b78">
+  <title>WMTforum</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="page">
+    <header class="top">
+      <div class="brand"><a href="#home" aria-label="WMTforum startpagina">WMTforum</a></div>
+      <div class="top-links"><a href="#home">Forumindex</a> &nbsp;·&nbsp; <a href="#help" id="navHelp">Help</a></div>
+    </header>
+
+    <nav class="nav-bar">
+      <div><a href="#home">Forumindex</a><span id="crumb"> &raquo; Welkom</span></div>
+      <div class="nav-user" id="navUser">Je bent niet aangemeld. <button id="joinTop" class="small-button">Doe mee</button></div>
+    </nav>
+
+    <main>
+      <section id="welcome" class="panel welcome">
+        <h1>Welkom op WMTforum</h1>
+        <p>Het forum is terug. Kies een nickname en praat mee.</p>
+        <p class="small-note">Lezen kan zonder account. Meedoen kan direct, zonder e-mailadres of wachtwoord.</p>
+        <button id="joinMain" class="button">Registreer tijdelijk en post mee</button>
+      </section>
+
+      <section id="setupWarning" class="notice warning hidden">
+        <strong>De forumdatabase is nog niet gekoppeld.</strong>
+        <p>Vul eerst je Supabase-projectgegevens in <code>config.js</code> in en voer <code>supabase.sql</code> uit. Zie README.md.</p>
+      </section>
+
+      <section id="forumView">
+        <div class="section-title">Forum</div>
+        <div class="forum-table-wrap">
+          <table class="forum-table">
+            <thead><tr><th colspan="2">Forumonderwerp</th><th class="count">Topics</th><th class="count">Berichten</th><th class="last-post">Laatste bericht</th></tr></thead>
+            <tbody id="categoryRows"><tr><td colspan="5" class="loading">Forum wordt geladen…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="topicView" class="hidden">
+        <div class="section-title" id="topicSectionTitle">Onderwerpen</div>
+        <div class="toolbar"><button id="newTopic" class="button">Nieuw onderwerp</button><button class="small-button backHome">Terug naar forumindex</button></div>
+        <div class="forum-table-wrap">
+          <table class="forum-table"><thead><tr><th>Onderwerp</th><th class="count">Reacties</th><th class="last-post">Gestart</th></tr></thead><tbody id="topicRows"></tbody></table>
+        </div>
+      </section>
+
+      <section id="threadView" class="hidden">
+        <div class="section-title" id="threadTitle">Onderwerp</div>
+        <div class="toolbar"><button class="small-button backCategory">Terug naar onderwerpen</button><button class="small-button backHome">Forumindex</button></div>
+        <div id="posts"></div>
+        <div id="replyBox" class="panel reply-box">
+          <h3>Plaats een reactie</h3>
+          <div id="replyIdentity" class="small-note">Je bent nog niet aangemeld.</div>
+          <textarea id="replyBody" rows="6" maxlength="5000" placeholder="Typ je bericht…"></textarea>
+          <button id="sendReply" class="button">Verstuur reactie</button>
+        </div>
+      </section>
+
+      <section id="helpView" class="panel hidden">
+        <h2>Help</h2>
+        <p>Iedereen kan openbare onderwerpen lezen. Om te posten kies je een nickname. Je krijgt dan een tijdelijk account zonder e-mailadres of wachtwoord.</p>
+        <p>Een tijdelijk account kan 30 dagen posten. Het blijft gekoppeld aan deze browser; na wissen van browsergegevens of wisselen van apparaat kun je niet opnieuw inloggen op hetzelfde tijdelijke account.</p>
+        <button class="small-button backHome">Terug naar forumindex</button>
+      </section>
+    </main>
+
+    <footer>
+      <div>WMTforum</div>
+      <div class="small-note">Een nieuwe start in de stijl van het oude forum.</div>
+    </footer>
+  </div>
+
+  <div id="joinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeJoin" aria-label="Sluiten">×</button>
+      <h2 id="joinTitle">Kies je nickname</h2>
+      <p>Geen e-mailadres of wachtwoord nodig. Je tijdelijke account werkt op deze browser.</p>
+      <label for="nickname">Nickname</label>
+      <input id="nickname" maxlength="24" autocomplete="nickname" placeholder="Bijvoorbeeld Nappie">
+      <p class="small-note">3–24 tekens. Letters, cijfers, spaties, underscores en streepjes.</p>
+      <button id="createGuest" class="button">Aanmelden en meedoen</button>
+      <div id="joinError" class="error" role="alert"></div>
+    </div>
+  </div>
+
+  <div id="topicModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="newTopicTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeTopic" aria-label="Sluiten">×</button>
+      <h2 id="newTopicTitle">Nieuw onderwerp</h2>
+      <label for="topicName">Onderwerp</label>
+      <input id="topicName" maxlength="120" placeholder="Waar wil je het over hebben?">
+      <label for="topicBody">Bericht</label>
+      <textarea id="topicBody" rows="6" maxlength="5000" placeholder="Schrijf je eerste bericht…"></textarea>
+      <button id="createTopic" class="button">Onderwerp plaatsen</button>
+      <div id="topicError" class="error" role="alert"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>
