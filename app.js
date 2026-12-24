@@ -22,22 +22,41 @@
       slug:'uitgaan',
       title:'Stappen',
       author:'jaxx',
-      created_at:'2000-11-17T19:14:00Z',
+      created_at:'1999-11-17T19:14:00Z',
+      notice:'Voorbeeldreconstructie: dit gesprek is nieuw geschreven als startvoorbeeld voor WMTsite.',
       posts:[
         {
           author:'jaxx',
-          created_at:'2000-11-17T19:14:00Z',
+          created_at:'1999-11-17T19:14:00Z',
           body:'Wie heeft er zin om binnenkort weer eens te gaan stappen? Lijkt me gezellig om met een groep op pad te gaan. Wie is erbij?'
         },
         {
           author:'nappie',
-          created_at:'2000-11-17T19:32:00Z',
+          created_at:'1999-11-17T19:32:00Z',
           body:'Ik heb wel zin! We moeten alleen nog even afspreken waar en wanneer.'
         },
         {
           author:'markieke',
-          created_at:'2000-11-18T10:06:00Z',
+          created_at:'1999-11-18T10:06:00Z',
           body:'Gezellig, ik ben ook wel in. Laat maar weten wat de plannen worden.'
+        }
+      ]
+    },
+    {
+      id:'demo-bands-illusion',
+      slug:'algemeen',
+      title:'75 bands verstopt in één plaatje',
+      author:'nappie',
+      created_at:'1999-10-17T18:00:00Z',
+      notice:'Historische reconstructie op basis van jouw herinnering. De gekoppelde Coast-pagina is een moderne vindplaats en werd gepubliceerd op 11 april 2021; dit is niet de oorspronkelijke webpagina uit 1999.',
+      posts:[
+        {
+          author:'nappie',
+          created_at:'1999-10-17T18:00:00Z',
+          body:'Ik kwam een plaatje tegen waar allemaal bandnamen in verstopt zitten. Hoeveel kunnen jullie er vinden?',
+          linkUrl:'https://www.thecoast.net.nz/trending-now/there-are-75-bands-hidden-in-this-optical-illusion-can-you-spot-them-all/',
+          linkLabel:'Bekijk het plaatje met 75 verborgen bandnamen',
+          linkNote:'Huidige online vindplaats: The Coast publiceerde deze pagina op 11 april 2021.'
         }
       ]
     }
@@ -204,7 +223,11 @@
     currentTopic = { id:topic.id, title:topic.title, demo:true };
     $('threadTitle').textContent = topic.title;
     show('demoThreadNotice'); hide('replyBox');
-    $('posts').innerHTML = topic.posts.map((p,i) => `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">Fictieve reconstructie</span></aside><div class="post-body"><div class="post-meta">Reconstructie #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}</div></article>`).join('');
+    $('demoThreadNotice').textContent = topic.notice || 'Gereconstrueerde voorbeeldinhoud voor WMTsite.';
+    $('posts').innerHTML = topic.posts.map((p,i) => {
+      const link = p.linkUrl ? `<p class="post-link"><a href="${esc(p.linkUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel || p.linkUrl)}</a></p><div class="small-note">${esc(p.linkNote || '')}</div>` : '';
+      return `<article class="post"><aside class="post-author"><strong>${esc(p.author)}</strong><span class="small-note">${topic.id === 'demo-bands-illusion' ? 'Historische reconstructie' : 'Voorbeeldreconstructie'}</span></aside><div class="post-body"><div class="post-meta">Bericht #${i+1} · ${date(p.created_at)}</div>${esc(p.body).replace(/\n/g,'<br>')}${link}</div></article>`;
+    }).join('');
     navigate('threadView');
   }
   async function openThread(id) {

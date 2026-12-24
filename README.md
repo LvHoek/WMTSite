@@ -45,3 +45,9 @@ De bestaande Supabase-configuratie en databasegegevens worden in deze update nie
 - Je hoeft hiervoor geen SQL uit te voeren en geen Supabase-instellingen te wijzigen.
 
 Voor een nieuwe startdatum moet later alleen `REAL_START_DAY` en `VIRTUAL_START_DAY` bovenaan `app.js` worden aangepast.
+
+## Historische forumvoorbeelden (update)
+- Het voorbeeldtopic **Stappen** en de drie voorbeeldreacties zijn verplaatst naar november 1999.
+- In **Algemeen** staat nu een reconstructie van een post van `nappie` uit oktober 1999 over een afbeelding met verborgen bandnamen.
+- De gekozen voorbeeld-datum is 17 oktober 1999; pas deze aan als de exacte dag later bekend wordt.
+- Let op: de opgegeven Coast-link is een huidige vindplaats. De artikelpagina vermeldt publicatie op 11 april 2021, dus de URL zelf kan niet de link zijn geweest die in 1999 gedeeld werd. De thread maakt dat onderscheid zichtbaar.

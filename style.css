@@ -78,3 +78,5 @@ footer .small-note { font-weight:normal; margin-top:4px; }
 .member-list span { display:inline-block; padding:4px 8px; background:#dce6ef; border:1px solid #b2c2d1; color:#36546f; border-radius:2px; font-size:11px; font-weight:bold; }
 .demo-note { padding:9px 11px; background:#f4f6f8; color:#68798a; border:1px solid #d5dee6; border-top:0; font-size:11px; line-height:1.5; }
 #demoThreadNotice { border:1px solid #d5dee6; margin:9px 0; }
+.post-link { margin: 12px 0 5px; }
+.post-link a { font-weight: bold; }
