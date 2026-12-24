@@ -1,4 +1,4 @@
-/* WMTsite - geïnspireerd op phpBB 2 / subSilver (begin jaren 2000). */
+/* WMTforum - geïnspireerd op phpBB 2 / subSilver (begin jaren 2000). */
 :root { --navy:#3b5b78; --navy-dark:#263f56; --line:#9aabc0; --line-light:#c8d3df; --head:#d9e3ed; --row:#eef2f6; --row-alt:#e4ebf2; --link:#006699; --text:#283747; }
 * { box-sizing:border-box; }
 body { margin:0; background:#e5e5e5; color:var(--text); font:13px Verdana, Arial, Helvetica, sans-serif; }
@@ -12,7 +12,6 @@ a:hover { color:#d06000; text-decoration:underline; }
 .top-links a { color:#fff; }
 .nav-bar { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:8px 14px; background:#d5dfeb; border-top:1px solid #748ca4; border-bottom:1px solid #aebdcb; font-size:11px; }
 .nav-user { text-align:right; }
-.site-clock { color:#435d76; font-size:11px; font-weight:bold; text-align:center; white-space:nowrap; }
 main { padding:18px 16px 25px; }
 .panel { background:#edf2f7; border:1px solid var(--line); padding:14px; margin-bottom:18px; }
 .welcome { border-top:3px solid #6c849b; }
@@ -63,7 +62,6 @@ footer .small-note { font-weight:normal; margin-top:4px; }
   .top-links { display:none; }
   .nav-bar { align-items:flex-start; flex-direction:column; }
   .nav-user { text-align:left; }
-  .site-clock { text-align:left; white-space:normal; }
   main { padding:12px 8px 20px; }
   .forum-table .last-post { width:125px; }
   .forum-table .count { width:55px; }
@@ -78,9 +76,12 @@ footer .small-note { font-weight:normal; margin-top:4px; }
 .member-list span { display:inline-block; padding:4px 8px; background:#dce6ef; border:1px solid #b2c2d1; color:#36546f; border-radius:2px; font-size:11px; font-weight:bold; }
 .demo-note { padding:9px 11px; background:#f4f6f8; color:#68798a; border:1px solid #d5dee6; border-top:0; font-size:11px; line-height:1.5; }
 #demoThreadNotice { border:1px solid #d5dee6; margin:9px 0; }
-.post-link { margin: 12px 0 5px; }
-.post-link a { font-weight: bold; }
 
-/* Ingebedde puzzelafbeelding in het historische Nappie-topic */
-.post-image-wrap { margin-top:12px; max-width:100%; overflow:auto; }
-.post-image { display:block; width:100%; max-width:900px; height:auto; border:1px solid #9aabc0; background:#fff; }
+.post-image-wrap { margin-top:12px; max-width:100%; }
+.post-image { display:block; max-width:100%; height:auto; border:1px solid #9aabc0; }
+.site-clock { font-weight:bold; color:#344d65; }
+
+.srl-gate form { max-width: 360px; margin-top: 12px; }
+.srl-gate form input { margin: 4px 0 10px; }
+.srl-gate form button { display:block; }
+.srl-gate #srlGateMessage { margin-top: 9px; }
