@@ -1,15 +1,17 @@
-# WMTsite – community-uitbreiding 2002–2006
+# WMTsite – bandgeschiedenis en Amarant-correcties
 
-Deze update voegt gesprekken toe over RR’s afstudeerfeest in de Nieuwstraat (zomer 2002), RR en de Pixies, Lowlands in 2002, 2003 en 2004, plus extra Brabants slap geouwehoer.
+Deze update bouwt voort op de community-inhoud 2002–2006.
 
-## Lowlands-data
-- 2002: 23–25 augustus, Biddinghuizen.
-- 2003: 29–31 augustus, Biddinghuizen.
-- 2004: 20–22 augustus, Biddinghuizen.
-
-De topics zijn voorafgaand aan de festivalweekenden geplaatst. De exacte forum-postingstijden zijn gekozen om de gesprekken in de tijdlijn te plaatsen.
+## Inhoudelijke correcties
+- Tristan's forumhandle is `tristov` (niet `tristan`).
+- WMT bestaat uit `tristov`, `bazz`, `bart`, `bas` en `jaxx`.
+- RR was de eerste zanger; later nam `tristov` de zang over.
+- LLLB bestaat uitsluitend uit `tristov`, `bazz`, `bart` en `bas`. De LLLB-topics zijn hierop aangepast.
+- Markieke heeft in meerdere gesprekken een dienst bij Amarant en kan daardoor niet aansluiten.
+- Crool mist af en toe een activiteit door werk bij Amarant.
+- Er worden geen gebruikersprofielen, lid-sinds-gegevens of rangen toegevoegd.
 
 ## Installatie
-Upload `app.js` en `index.html` naar de root van `LvHoek/WMTSite` op branch `main`, vervang bestaande bestanden en commit. `index.html` gebruikt een nieuwe cacheversie.
+Upload `app.js` en `index.html` naar de root van `LvHoek/WMTSite` op branch `main`, vervang bestaande bestanden en commit. `index.html` bevat een nieuwe cacheversie.
 
-Laat `config.js`, `supabase.sql`, `style.css`, bestaande accounts, reacties, Storage en SQL-migraties ongemoeid. Er is geen SQL-migratie nodig.
+Laat `config.js`, `supabase.sql`, `style.css`, bestaande accounts, reacties, Storage en SQL-migraties ongemoeid. Geen SQL nodig.
