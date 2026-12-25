@@ -85,3 +85,9 @@ footer .small-note { font-weight:normal; margin-top:4px; }
 .srl-gate form input { margin: 4px 0 10px; }
 .srl-gate form button { display:block; }
 .srl-gate #srlGateMessage { margin-top: 9px; }
+
+/* WMTsite attachment and phpBB2 rank details */
+.post-author .small-note, .post-author .rank-label { display:block; margin-top:5px; }
+.rank-label { display:inline-block; width:max-content; max-width:100%; padding:3px 6px; border:1px solid #b6c5d3; background:#edf2f7; color:#4b6176; font-size:10px; font-weight:bold; }
+.post-attachment { margin-top:12px; padding:8px 10px; background:#e9eff5; border:1px solid #c8d3df; }
+input[type=file] { display:block; width:100%; margin:7px 0 3px; padding:7px; background:#f7f9fb; }

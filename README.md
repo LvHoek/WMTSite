@@ -1,18 +1,19 @@
-# WMTsite – archief 2002–2006
+# WMTsite - installatie zonder extra gebruikersprofielen
 
-Deze update vult de site met een brede verzameling nagebouwde gesprekken uit 2002–24 december 2006. De teksten zijn nieuw samengesteld op basis van de herinneringen en aanwijzingen van de site-eigenaar; ze zijn geen letterlijk teruggevonden forumlogs.
+De bestaande `profiles`-tabel blijft uitsluitend nodig om een tijdelijk account aan de gekozen nickname te koppelen. Deze versie maakt geen nep-profielen, lid-sinds-gegevens, rangen of extra profielvelden aan. Er worden geen gebruikers of berichten gewist.
 
 ## Inhoud
-- De tijdmachine begint op 24 december 2006 en schuift iedere echte Amsterdamse kalenderdag één virtuele dag vooruit.
-- De categorieën worden in de interface getoond als Algemeen, Op stap, Optreden, Foto's, Carnaval en Onzin. De bestaande database-slugs blijven behouden (`uitgaan` en `muziek`), dus er is geen SQL-migratie nodig.
-- Er zijn gesprekken over Op stap verspreid over 2002–2006, met de terugkerende reacties en bestemmingen die zijn aangeleverd.
-- Optreden bevat threads over De Schakel, het Rijens Vat en Mollebosfist in Zierikzee.
-- De besproken topics Stappen, 75 bands en Carnaval 1999 zijn behouden en in de forumperiode geplaatst. De carnavalsfoto is lokaal opgenomen als `carnaval-1999.webp`.
+- Forumonderwerpen 2002-2006: Op stap, Optreden, SRL, Stappen, 75 bands, Carnaval 1999 en de overige topics.
+- Reageren op historische voorbeeldtopics via `demo_replies`.
+- Bijlagen voor echte topics en reacties via Supabase Storage.
+- In berichten wordt alleen de nickname getoond.
+- `config.js` wordt niet meegeleverd en blijft op GitHub ongewijzigd.
 
-## Uploaden
-Upload `index.html`, `app.js`, `style.css` en `carnaval-1999.webp` naar de root van `LvHoek/WMTSite` op de branch `main`, en commit de wijzigingen.
+## Supabase SQL - eenmalig uitvoeren
+1. `wmt-attachments-only-migration.sql` voor bijlagen. Deze wijzigt geen profielvelden.
+2. `demo-replies-no-profile-migration.sql` om reacties op historische voorbeeldtopics op te slaan.
 
-Laat `config.js` en `supabase.sql` ongemoeid. Voer geen SQL opnieuw uit.
+Deze migraties verwijderen of wijzigen geen accounts, nicknames, topics of berichten. De bestaande `profiles`-tabel uit de oorspronkelijke installatie blijft nodig voor tijdelijke nickname-authenticatie.
 
-## SRL
-In Algemeen staat een fictieve vergrendelde ingang met de titel **SRL**. Het wachtwoordveld is alleen visueel: de invoer wordt niet gecontroleerd of opgeslagen en er is geen achterliggende inhoud.
+## GitHub Pages
+Upload `index.html`, `app.js`, `style.css` en `carnaval-1999.webp` naar de root van `LvHoek/WMTSite`, branch `main`, en vervang de bestaande versies. Laat `config.js` en het oorspronkelijke `supabase.sql` ongemoeid.

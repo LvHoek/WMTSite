@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3b5b78">
   <title>WMTsite</title>
-  <link rel="stylesheet" href="style.css?v=archive-2002-2006-srl">
+  <link rel="stylesheet" href="style.css?v=ranks-demo-replies-20261225">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script defer src="app.js?v=archive-2002-2006-srl"></script>
+  <script defer src="app.js?v=ranks-demo-replies-20261225"></script>
 </head>
 <body>
   <div id="page">
@@ -30,14 +30,6 @@
         <p class="small-note">Lezen kan zonder account. Meedoen kan direct met een tijdelijke nickname; je hebt geen e-mailadres of wachtwoord nodig.</p>
         <button id="joinMain" class="button">Kies een nickname en doe mee</button>
       </section>
-
-      <section class="panel members-panel">
-        <h2>Gebruikers</h2>
-        <div id="memberList" class="member-list">
-          <span>tristov</span><span>bazz</span><span>nappie</span><span>jaxx</span><span>markieke</span><span>crool</span><span>wiske</span><span>femke</span><span>jaap</span><span>marie</span><span>bert</span><span>bazzin</span><span>jonno</span><span>rr</span><span>lieke</span>
-        </div>
-      </section>
-
       <section id="setupWarning" class="notice warning hidden">
         <strong>De verbinding met de forumdatabase lukt nog niet.</strong>
         <p id="setupMessage">Controleer de project-URL en publishable key in config.js.</p>
@@ -70,6 +62,9 @@
           <h3>Plaats een reactie</h3>
           <div id="replyIdentity" class="small-note">Je bent nog niet aangemeld.</div>
           <textarea id="replyBody" rows="6" maxlength="5000" placeholder="Typ je bericht…"></textarea>
+          <label for="replyAttachment">Bijlage toevoegen (afbeelding, PDF of tekstbestand; max. 5 MB)</label>
+          <input id="replyAttachment" type="file" accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain">
+          <div class="small-note">Toegestane bestanden: JPG, PNG, GIF, WEBP, PDF en TXT.</div>
           <button id="sendReply" class="button">Verstuur reactie</button>
         </div>
       </section>
@@ -108,6 +103,9 @@
       <input id="topicName" maxlength="120" placeholder="Waar wil je het over hebben?">
       <label for="topicBody">Bericht</label>
       <textarea id="topicBody" rows="6" maxlength="5000" placeholder="Schrijf je eerste bericht…"></textarea>
+      <label for="topicAttachment">Bijlage toevoegen (afbeelding, PDF of tekstbestand; max. 5 MB)</label>
+      <input id="topicAttachment" type="file" accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain">
+      <div class="small-note">Toegestane bestanden: JPG, PNG, GIF, WEBP, PDF en TXT.</div>
       <button id="createTopic" class="button">Onderwerp plaatsen</button>
       <div id="topicError" class="error" role="alert"></div>
     </div>
