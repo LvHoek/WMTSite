@@ -1,15 +1,15 @@
-# WMTsite – extra herinneringen 2002–2003
+# WMTsite – community-uitbreiding 2002–2006
 
-Deze update voegt drie topics toe aan Algemeen:
+Deze update voegt gesprekken toe over RR’s afstudeerfeest in de Nieuwstraat (zomer 2002), RR en de Pixies, Lowlands in 2002, 2003 en 2004, plus extra Brabants slap geouwehoer.
 
-- **Kinky Hair Party** – oktober 2002, De Bungalow. Georganiseerd door rianne, bert (Barbara), femke, wiske (Louise) en kim. Thema: doe eens raar met je haar.
-- **Tsjechië deze zomer** – plannen en deelnemers voor de zomervakantie van 2002: bazz, tristov, wiske, hein, jaxx en rianne.
-- **Polen 2003 – wie gaat er mee?** – vervolg met grotendeels dezelfde groep, aangevuld met bazzin en eelco.
+## Lowlands-data
+- 2002: 23–25 augustus, Biddinghuizen.
+- 2003: 29–31 augustus, Biddinghuizen.
+- 2004: 20–22 augustus, Biddinghuizen.
 
-De precieze datums binnen de opgegeven maanden/zomers zijn gekozen als plaatsing in de tijdlijn; pas ze gerust aan als je de exacte data nog weet.
+De topics zijn voorafgaand aan de festivalweekenden geplaatst. De exacte forum-postingstijden zijn gekozen om de gesprekken in de tijdlijn te plaatsen.
 
 ## Installatie
+Upload `app.js` en `index.html` naar de root van `LvHoek/WMTSite` op branch `main`, vervang bestaande bestanden en commit. `index.html` gebruikt een nieuwe cacheversie.
 
-Upload `app.js` en `index.html` naar de root van `LvHoek/WMTSite` op branch `main`, vervang de bestaande bestanden en commit. De cacheversie in `index.html` is bijgewerkt.
-
-Laat `config.js`, `supabase.sql`, `style.css`, Supabase, bestaande accounts en reacties ongemoeid. Er is geen SQL-migratie nodig.
+Laat `config.js`, `supabase.sql`, `style.css`, bestaande accounts, reacties, Storage en SQL-migraties ongemoeid. Er is geen SQL-migratie nodig.
