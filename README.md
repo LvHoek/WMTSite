@@ -1,19 +1,14 @@
-# WMTsite - installatie zonder extra gebruikersprofielen
+# WMTsite – tradities en gesprekken tot en met 2006
 
-De bestaande `profiles`-tabel blijft uitsluitend nodig om een tijdelijk account aan de gekozen nickname te koppelen. Deze versie maakt geen nep-profielen, lid-sinds-gegevens, rangen of extra profielvelden aan. Er worden geen gebruikers of berichten gewist.
+Deze update voegt gesprekken toe over:
 
-## Inhoud
-- Forumonderwerpen 2002-2006: Op stap, Optreden, SRL, Stappen, 75 bands, Carnaval 1999 en de overige topics.
-- Reageren op historische voorbeeldtopics via `demo_replies`.
-- Bijlagen voor echte topics en reacties via Supabase Storage.
-- In berichten wordt alleen de nickname getoond.
-- `config.js` wordt niet meegeleverd en blijft op GitHub ongewijzigd.
+- Kerstpakketavond op De Spie op 24 december 2004.
+- Kerstpakketavond op De Spie op 24 december 2005, met de biertap van Hein.
+- Het jaarlijkse Gilzer Gebeuren bij Scouting, in mei van 2002 t/m 2006.
+- Marc sluit vanaf 2005 geleidelijk aan in gesprekken.
 
-## Supabase SQL - eenmalig uitvoeren
-1. `wmt-attachments-only-migration.sql` voor bijlagen. Deze wijzigt geen profielvelden.
-2. `demo-replies-no-profile-migration.sql` om reacties op historische voorbeeldtopics op te slaan.
+## Installatie
 
-Deze migraties verwijderen of wijzigen geen accounts, nicknames, topics of berichten. De bestaande `profiles`-tabel uit de oorspronkelijke installatie blijft nodig voor tijdelijke nickname-authenticatie.
+Upload `app.js` en `index.html` naar de root van `LvHoek/WMTSite` op de branch `main` en vervang de bestaande bestanden. Commit de wijziging.
 
-## GitHub Pages
-Upload `index.html`, `app.js`, `style.css` en `carnaval-1999.webp` naar de root van `LvHoek/WMTSite`, branch `main`, en vervang de bestaande versies. Laat `config.js` en het oorspronkelijke `supabase.sql` ongemoeid.
+Laat `config.js`, `supabase.sql`, `style.css`, de database en bestaande accounts ongemoeid. Er is geen SQL-migratie nodig. De bestaande reactiefunctionaliteit blijft behouden.
